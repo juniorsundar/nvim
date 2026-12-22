@@ -21,7 +21,7 @@
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
     "md-render.nvim": {
-      "rev": "5b7097e7c689636f7b4e135ab1120f6f7e529282",
+      "rev": "c5227b4cfcedaafabc8f0efe0b5606d635d085e3",
       "src": "https://github.com/delphinus/md-render.nvim"
     },
     "mini.move": {
@@ -41,11 +41,11 @@
       "src": "https://github.com/kylechui/nvim-surround"
     },
     "nvim-treesitter": {
-      "rev": "194492ac65136f5ad94e1815624cc8c2c59851c1",
+      "rev": "3fd62232102afa011518bf01a2751a2019e13307",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "nvim-web-devicons": {
-      "rev": "75fe5a7f3097cc31acefe72d8da20edafd6e4ce5",
+      "rev": "a4ae0b8c865d28e45eb364168ec0548cc54ab82b",
       "src": "https://github.com/nvim-tree/nvim-web-devicons"
     },
     "oil.nvim": {
