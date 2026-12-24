@@ -1,6 +1,14 @@
 -- Keyed LSP requests: a new request or `cancel` on a key supersedes it, and superseded replies are dropped.
 local M = {}
 
+local function buf_uri(buf)
+    if vim.uri and vim.uri.from_buf then
+        return vim.uri.from_buf(buf)
+    end
+    ---@diagnostic disable-next-line: deprecated
+    return vim.uri_from_bufnr(buf)
+end
+
 ---@class micro.lsp.Cursor
 ---@field win integer
 ---@field buf integer
@@ -21,7 +29,7 @@ local function live(win, buf, cursor)
         or (
             vim.api.nvim_get_current_win() == win
             and vim.api.nvim_buf_get_changedtick(buf) == cursor.tick
-            and vim.uri_from_bufnr(buf) == cursor.uri
+            and buf_uri(buf) == cursor.uri
             and vim.deep_equal(vim.api.nvim_win_get_cursor(win), cursor.pos)
         )
 end
@@ -118,7 +126,7 @@ function M.request_cursor(key, win, method, handler, opts)
         buf = buf,
         pos = vim.api.nvim_win_get_cursor(win),
         tick = vim.api.nvim_buf_get_changedtick(buf),
-        uri = vim.uri_from_bufnr(buf),
+        uri = buf_uri(buf),
     }
     return request(key, win, method, function(client)
         return vim.lsp.util.make_position_params(win, client.offset_encoding)

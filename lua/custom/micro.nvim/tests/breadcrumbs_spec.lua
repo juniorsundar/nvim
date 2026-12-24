@@ -1,5 +1,13 @@
 local Editor = require "tests.support.editor"
 
+local function fname_uri(path)
+    if vim.uri and vim.uri.from_fname then
+        return vim.uri.from_fname(path)
+    end
+    ---@diagnostic disable-next-line: deprecated
+    return vim.uri_from_fname(path)
+end
+
 local function R(l1, c1, l2, c2)
     return { start = { line = l1, character = c1 }, ["end"] = { line = l2, character = c2 } }
 end
@@ -112,7 +120,7 @@ describe("micro.breadcrumbs", function()
     end)
 
     it("handles flat SymbolInformation replies", function()
-        local uri = vim.uri_from_fname(root .. "/src/a.txt")
+        local uri = fname_uri(root .. "/src/a.txt")
         start { symbols = { { name = "outer", kind = 12, location = { uri = uri, range = R(0, 0, 2, 3) } } } }
         ed:lua [[vim.api.nvim_win_set_cursor(0, { 2, 2 })]]
         enable()
@@ -226,7 +234,7 @@ describe("micro.breadcrumbs", function()
     end)
 
     it("orders flat symbols outermost first, including equal starts", function()
-        local uri = vim.uri_from_fname(root .. "/src/a.txt")
+        local uri = fname_uri(root .. "/src/a.txt")
         local function info(name, kind, r)
             return { name = name, kind = kind, location = { uri = uri, range = r } }
         end

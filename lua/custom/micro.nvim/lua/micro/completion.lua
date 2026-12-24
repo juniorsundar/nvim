@@ -2,6 +2,14 @@
 -- Native Neovim still owns the menu, matching, requests, snippets and acceptance.
 local M = {}
 
+local function buf_uri(buf)
+    if vim.uri and vim.uri.from_buf then
+        return vim.uri.from_buf(buf)
+    end
+    ---@diagnostic disable-next-line: deprecated
+    return vim.uri_from_bufnr(buf)
+end
+
 ---@alias micro.completion.Route "language"|"path"|"disabled"
 
 ---@class micro.completion.Sources
@@ -100,7 +108,7 @@ local function snapshot()
         complete = vim.bo.complete,
         omnifunc = vim.bo.omnifunc,
         iskeyword = vim.bo.iskeyword,
-        uri = vim.uri_from_bufnr(0),
+        uri = buf_uri(0),
     }
 end
 
@@ -129,20 +137,20 @@ local function current(ticket)
         and vim.bo.complete == s.complete
         and vim.bo.omnifunc == s.omnifunc
         and vim.bo.iskeyword == s.iskeyword
-        and vim.uri_from_bufnr(0) == s.uri
+        and buf_uri(0) == s.uri
         and vim.fn.complete_info({ "selected" }).selected < 0
 end
 
---- Loaded buffer for `uri`; unlike `vim.uri_to_bufnr` it never creates one.
+--- Loaded buffer for `uri`; unlike `vim.uri.to_buf` it never creates one.
 ---@param uri string
 ---@return integer?
 local function request_buf(uri)
     local cur = api.nvim_get_current_buf()
-    if vim.uri_from_bufnr(cur) == uri then
+    if buf_uri(cur) == uri then
         return cur
     end
     for _, buf in ipairs(api.nvim_list_bufs()) do
-        if api.nvim_buf_is_loaded(buf) and vim.uri_from_bufnr(buf) == uri then
+        if api.nvim_buf_is_loaded(buf) and buf_uri(buf) == uri then
             return buf
         end
     end
