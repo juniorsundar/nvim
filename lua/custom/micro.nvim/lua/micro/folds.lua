@@ -18,7 +18,7 @@ function M.setup(opts)
                 local hl
                 for i = 1, #s do
                     local char = s:sub(i, i)
-                    local hls = vim.treesitter.get_captures_at_pos(0, lnum, coloff + i - 1)
+                    local hls = vim.treesitter.get_captures(0, { lnum, coloff + i - 1 })
                     local _hl = hls[#hls]
                     if _hl then
                         local new_hl = "@" .. _hl.capture
